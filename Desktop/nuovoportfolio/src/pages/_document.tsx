@@ -16,7 +16,9 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* the mark, white on black: PNGs only (the source is a raster image) */}
+        <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
         <link rel="apple-touch-icon" href="/icon.png" />
         {fontFiles.map((file) => (
           <link key={file} rel="preload" href={`/fonts/${file}`} as="font" type="font/otf" crossOrigin="anonymous" />
