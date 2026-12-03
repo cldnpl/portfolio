@@ -194,6 +194,14 @@ PROJECTS = {
         "trio": ["leyla-games.png", "leyla-journal.png", "leyla-quiz.png"],
         "portrait": ["leyla-home.png"],
     },
+    # Captures from the iPhone 17 Pro simulator, with the app's demo data
+    # (Receipty's debug "-screen" launch argument), kept in art/.
+    "receipty": {
+        "cover": ["receipty-home.png", "receipty-result.png"],
+        "stage": ["receipty-home.png", "receipty-result.png"],
+        "trio": ["receipty-review.png", "receipty-assign.png", "receipty-payments.png"],
+        "portrait": ["receipty-home.png"],
+    },
 }
 
 # Full-resolution iPhone captures kept with the project.

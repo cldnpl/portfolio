@@ -93,6 +93,24 @@ export const projects: Project[] = [
     gallery: [wide("leyla", "stage"), wide("leyla", "trio")],
   },
   {
+    title: "Receipty",
+    coverImage: "/images/work/receipty/cover.webp",
+    portraitImage: "/images/work/receipty/portrait.webp",
+    description:
+      "A **personal project**: an app to **split the bill**. Scan the receipt, tap who had what, and see **who pays whom**. Native on **iOS and Android**.",
+    additionalDescription: [
+      "Receipty answers one question at the end of a dinner: **who pays whom, and how much?** The check lands and everyone reaches for the calculator; with Receipty you **scan the receipt**, tap who had what, enter who actually paid, and see exactly **who owes whom, with the fewest possible transfers**.",
+      "The receipt is **read on the phone, with no network**: items and prices come out of the photo, and anything the app is not sure about is **highlighted to check** instead of trusted as a guess. **Shared items** are split automatically, a **discount** comes off everyone's share in proportion, and when more money goes on the table than the bill, Receipty works out **who keeps the change**. Or you just type the total and it is split equally. **Twelve languages**, switched on the spot, and **no account, no ads, no tracking**: bills stay on the device.",
+      "Two **native apps with the same logic**: **SwiftUI** with **Apple Vision** for the text recognition on iOS, **Kotlin and Jetpack Compose** with **ML Kit** on Android, where the settlement engine, the receipt parser and their tests are line-by-line ports of the Swift code.",
+    ],
+    platforms: ["iOS", "Android"],
+    roles: ["Development"],
+    year: "2026",
+    status: "Personal project",
+    href: "receipty",
+    gallery: [wide("receipty", "stage"), wide("receipty", "trio")],
+  },
+  {
     title: "LiveChess",
     coverImage: "/images/work/livechess/cover.webp",
     portraitImage: "/images/work/livechess/portrait.webp",
@@ -156,6 +174,17 @@ const projectsIt: Record<string, ProjectCopy> = {
       "Due **app native su un unico backend condiviso**: **SwiftUI** con WidgetKit, HealthKit e MapKit su iOS, **Jetpack Compose** con Health Connect su Android, e un backend in **Go** su PostgreSQL.",
     ],
     status: "Startup · 30 download",
+    roles: ["Sviluppo"],
+  },
+  receipty: {
+    description:
+      "Un **progetto personale**: un'app per **dividere il conto**. Scansioni lo scontrino, tocchi chi ha preso cosa e vedi **chi paga chi**. Nativa su **iOS e Android**.",
+    additionalDescription: [
+      "Receipty risponde a una domanda alla fine di una cena: **chi paga chi, e quanto?** Arriva il conto e tutti prendono la calcolatrice; con Receipty **scansioni lo scontrino**, tocchi chi ha preso cosa, scrivi chi ha pagato davvero e vedi esattamente **chi deve soldi a chi, con il minor numero di passaggi possibile**.",
+      "Lo scontrino viene **letto sul telefono, senza rete**: voci e prezzi escono dalla foto, e quello di cui l'app non è sicura viene **evidenziato da controllare** invece di essere preso per buono. Le **voci condivise** si dividono da sole, uno **sconto** scende dalla quota di ognuno in proporzione, e quando sul tavolo finiscono più soldi del conto Receipty calcola **chi tiene il resto**. Oppure scrivi solo il totale e si divide in parti uguali. **Dodici lingue**, che cambiano al volo, e **niente account, niente pubblicità, niente tracciamento**: i conti restano sul dispositivo.",
+      "Due **app native con la stessa logica**: **SwiftUI** con **Apple Vision** per il riconoscimento del testo su iOS, **Kotlin e Jetpack Compose** con **ML Kit** su Android, dove il calcolo dei pagamenti, la lettura dello scontrino e i loro test sono porting riga per riga del codice Swift.",
+    ],
+    status: "Progetto personale",
     roles: ["Sviluppo"],
   },
   livechess: {
