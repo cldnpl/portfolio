@@ -22,7 +22,7 @@ const layoutBox = (el: HTMLElement) => {
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 };
 
-/** How many photos, at the start, take half a row below lg: the rest go three to a row. */
+/** How many photos, at the start, take half a row: the rest go three to a row. */
 const halves = (count: number) => [0, 4, 2][count % 3];
 
 const ServicesList = ({ intro, photos, services }: { intro: string; photos: PhotoData[]; services: Service[] }) => {
@@ -121,35 +121,47 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
       <Box id="about" data-anchor="clear-header" mt={{ base: "space-64", md: "space-120" }}>
         <TimelinePanel ref={panelRef} services={services} showTiles={reduceMotion} />
       </Box>
-      {/* the hackathons it mentions, same ratio, on one grid with the text.
-          From lg: one row, a column each, edge to edge with the container, and
-          the text under the last two columns. Below lg: a 6-column grid, so the
-          rows never leave a photo alone, rows of halves first, then thirds
-          (5 = 2 + 3, 4 = 2 + 2, 6 = 3 + 3), and the text under the last four
-          columns (full width on a phone). */}
-      <Grid
-        templateColumns={{ base: "repeat(6, minmax(0, 1fr))", lg: `repeat(${photos.length}, minmax(0, 1fr))` }}
-        columnGap={{ base: "space-12", md: "space-24" }}
-        rowGap={{ base: "space-24", md: "space-32" }}
-        alignItems="start"
+      {/* the hackathons it mentions, beside the text as before: the photos on
+          the left, the paragraph on the right, the pair pushed to the right
+          edge. Five in one row would be too small next to the text, so they
+          sit in a 6-column grid that never leaves a photo alone: rows of
+          halves first, then thirds (5 = 2 + 3, 4 = 2 + 2, 6 = 3 + 3). Below lg
+          the text drops under the photos (on the right from md). */}
+      <Box
+        display="flex"
+        flexDir={{ base: "column", lg: "row" }}
+        justifyContent={{ lg: "flex-end" }}
+        alignItems={{ lg: "center" }}
+        gap={{ base: "space-40", md: "space-48", xl: "space-64" }}
         mt={{ base: "space-40", md: "space-64" }}
       >
-        {photos.map((photo, i) => {
-          const half = i < halves(photos.length);
-          return (
-            <Photo
-              key={photo.src}
-              photo={photo}
-              compact
-              sizes={`(max-width: 1023px) ${half ? 50 : 34}vw, ${Math.ceil(100 / photos.length)}vw`}
-              gridColumn={{ base: half ? "span 3" : "span 2", lg: "span 1" }}
-            />
-          );
-        })}
+        <Grid
+          templateColumns="repeat(6, minmax(0, 1fr))"
+          columnGap={{ base: "space-12", md: "space-24" }}
+          rowGap={{ base: "space-24", md: "space-32" }}
+          alignItems="start"
+          flex={{ lg: "1 1 0" }}
+          minW={0}
+          maxW={{ lg: "640px" }}
+        >
+          {photos.map((photo, i) => {
+            const half = i < halves(photos.length);
+            return (
+              <Photo
+                key={photo.src}
+                photo={photo}
+                compact
+                sizes={half ? "(max-width: 1023px) 50vw, 320px" : "(max-width: 1023px) 34vw, 214px"}
+                gridColumn={half ? "span 3" : "span 2"}
+              />
+            );
+          })}
+        </Grid>
         <Box
           position="relative"
-          gridColumn={{ base: "1 / -1", md: "3 / -1", lg: `${Math.max(1, photos.length - 1)} / -1` }}
-          mt={{ base: "space-16", md: "space-24" }}
+          flexShrink={0}
+          alignSelf={{ md: "flex-end", lg: "auto" }}
+          width={{ base: "100%", md: "480px", lg: "400px", xl: "480px" }}
         >
           <HoloText
             variant="paragraph"
@@ -160,7 +172,7 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
             color="blackAlpha.800"
           />
         </Box>
-      </Grid>
+      </Box>
     </Container>
   );
 };
