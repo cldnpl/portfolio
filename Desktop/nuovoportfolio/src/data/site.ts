@@ -103,7 +103,7 @@ export type Service = {
 export const servicesData: {
   content: string;
   servicesIntro: string;
-  /** The three hackathons, in order, all cut to the same ratio. */
+  /** The hackathons, in order, all cut to the same ratio. */
   photos: PhotoData[];
   services: Service[];
 } = {
@@ -132,11 +132,17 @@ export const servicesData: {
       ratio: "582/546",
       caption: "Winner, Naples, Nov 2026",
     },
+    {
+      src: "/images/about/rome.webp",
+      alt: "Teams at work at The Beautiful Hack, the Corriere della Sera Beautiful Minds hackathon at MAXXI in Rome, the countdown on the screen",
+      ratio: "582/546",
+      caption: "Rome, Dec 2026",
+    },
   ],
   content:
     "\"Most apps are built to be used; very few are built to be **understood**. I studied **psychology** for exactly that reason, and I write the **native code** myself, in Swift, in Kotlin and for visionOS, so nothing gets lost between **how people think** and what ends up on their screen. Every screen measured, every animation with a reason, every millisecond accounted for. If your product deserves to **feel obvious**, let's make sure it does.\"",
   servicesIntro:
-    "I'm a developer who **taught herself Python and then Swift**, graduated in **Psychology with 110/110 cum laude** because interfaces are made for minds, and spent **three years at the Apple Developer Academy** in Naples, the last one on augmented reality and Vision Pro. Hackathons in Naples, Trieste and Stockholm, **the two in Naples won**, one for Crédit Agricole and one with a **Gaussian splatting** app for people with low vision. **Six languages** spoken. I'm here to take an idea and bring it **natively to iOS, Android and visionOS** with the care it deserves. Software that respects the people using it, not just the specs it was written from.",
+    "I'm a developer who **taught herself Python and then Swift**, graduated in **Psychology with 110/110 cum laude** because interfaces are made for minds, and spent **three years at the Apple Developer Academy** in Naples, the last one on augmented reality and Vision Pro. Hackathons in Naples, Trieste, Stockholm and Rome, **the two in Naples won**, one for Crédit Agricole and one with a **Gaussian splatting** app for people with low vision. **Six languages** spoken. I'm here to take an idea and bring it **natively to iOS, Android and visionOS** with the care it deserves. Software that respects the people using it, not just the specs it was written from.",
   // Each tile flies from its title into the dark panel. `video` (optional, a
   // short muted loop in public/videos) plays in place of the image.
   services: [
@@ -257,11 +263,16 @@ const servicesIt: typeof servicesData = {
       alt: "Claudia e il suo team con lo striscione da vincitori di The Big Hack 2026 a Napoli, la challenge FieldVision",
       caption: "Vincitrice, Napoli, nov 2026",
     },
+    {
+      ...servicesData.photos[4],
+      alt: "I team al lavoro a The Beautiful Hack, l'hackathon Beautiful Minds del Corriere della Sera al MAXXI di Roma, con il countdown sullo schermo",
+      caption: "Roma, dic 2026",
+    },
   ],
   content:
     "\"La maggior parte delle app è fatta per essere usata; pochissime sono fatte per essere **capite**. Ho studiato **psicologia** proprio per questo, e il **codice nativo** lo scrivo io, in Swift, in Kotlin e per visionOS, così niente si perde tra **il modo in cui le persone pensano** e quello che finisce sul loro schermo. Ogni schermata misurata, ogni animazione con una ragione, ogni millisecondo messo in conto. Se il tuo prodotto merita di **sembrare ovvio**, facciamo in modo che lo sia.\"",
   servicesIntro:
-    "Sono una sviluppatrice che ha **imparato da sola Python e poi Swift**, si è laureata in **Psicologia con 110/110 e lode** perché le interfacce sono fatte per le menti, e ha passato **tre anni all'Apple Developer Academy** di Napoli, l'ultimo sulla realtà aumentata e su Vision Pro. Hackathon a Napoli, Trieste e Stoccolma, **i due di Napoli vinti**, uno per Crédit Agricole e uno con un'app in **Gaussian splatting** per chi è ipovedente. **Sei lingue** parlate. Sono qui per prendere un'idea e portarla **in modo nativo su iOS, Android e visionOS** con la cura che merita. Software che rispetta le persone che lo usano, non solo le specifiche da cui è nato.",
+    "Sono una sviluppatrice che ha **imparato da sola Python e poi Swift**, si è laureata in **Psicologia con 110/110 e lode** perché le interfacce sono fatte per le menti, e ha passato **tre anni all'Apple Developer Academy** di Napoli, l'ultimo sulla realtà aumentata e su Vision Pro. Hackathon a Napoli, Trieste, Stoccolma e Roma, **i due di Napoli vinti**, uno per Crédit Agricole e uno con un'app in **Gaussian splatting** per chi è ipovedente. **Sei lingue** parlate. Sono qui per prendere un'idea e portarla **in modo nativo su iOS, Android e visionOS** con la cura che merita. Software che rispetta le persone che lo usano, non solo le specifiche da cui è nato.",
   services: [
     { ...servicesData.services[0], title: "App iOS" },
     { ...servicesData.services[1], title: "App Android" },

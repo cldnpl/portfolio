@@ -264,5 +264,11 @@ save(Image.open(LOCAL_ABOUT / "stockholm.jpg").convert("RGB"), "about/stockholm.
 # people watching at the edge of the frame.
 big = Image.open(LOCAL_ABOUT / "bighack-2026.jpg").convert("RGB")
 save(big.crop((330, 165, 1305, 1080)), "about/bighack.webp", quality=86)
+# The Beautiful Hack, Rome, Dec 2026 (Corriere della Sera, at MAXXI): her
+# iPhone photo, rotated and reduced to 1200x1600 in art/about/roma-2026.jpg.
+# Cut to the same ratio: the screen with the countdown and the event's logo on
+# top, the teams at the round table below, without the ceiling and the floor.
+rome = Image.open(LOCAL_ABOUT / "roma-2026.jpg").convert("RGB")
+save(rome.crop((0, 610, 960, 1511)), "about/rome.webp", quality=86)
 
 # The service tiles are made by scripts/prepare-tiles.py, not here.

@@ -1,4 +1,4 @@
-import { Box, Container, Text } from "@chakra-ui/react";
+import { Box, Container, Grid, Text } from "@chakra-ui/react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { HoloText } from "@/components/HoloText";
@@ -21,6 +21,9 @@ const layoutBox = (el: HTMLElement) => {
   }
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 };
+
+/** How many photos, at the start, take half a row below lg: the rest go three to a row. */
+const halves = (count: number) => [0, 4, 2][count % 3];
 
 const ServicesList = ({ intro, photos, services }: { intro: string; photos: PhotoData[]; services: Service[] }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -118,38 +121,36 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
       <Box id="about" data-anchor="clear-header" mt={{ base: "space-64", md: "space-120" }}>
         <TimelinePanel ref={panelRef} services={services} showTiles={reduceMotion} />
       </Box>
-      {/* the hackathons it mentions, same size, in a row beside the text; on a
-          phone they wrap two by two, and where the row and the text do not fit
-          side by side the text drops below */}
-      <Box
-        display="flex"
-        flexDir={{ base: "column", md: "row" }}
-        flexWrap={{ md: "wrap" }}
-        justifyContent={{ md: "flex-end" }}
-        alignItems={{ md: "center" }}
-        gap={{ base: "space-40", md: "space-48" }}
+      {/* the hackathons it mentions, same ratio, on one grid with the text.
+          From lg: one row, a column each, edge to edge with the container, and
+          the text under the last two columns. Below lg: a 6-column grid, so the
+          rows never leave a photo alone, rows of halves first, then thirds
+          (5 = 2 + 3, 4 = 2 + 2, 6 = 3 + 3), and the text under the last four
+          columns (full width on a phone). */}
+      <Grid
+        templateColumns={{ base: "repeat(6, minmax(0, 1fr))", lg: `repeat(${photos.length}, minmax(0, 1fr))` }}
+        columnGap={{ base: "space-12", md: "space-24" }}
+        rowGap={{ base: "space-24", md: "space-32" }}
+        alignItems="start"
         mt={{ base: "space-40", md: "space-64" }}
       >
-        <Box
-          display="flex"
-          flexWrap={{ base: "wrap", md: "nowrap" }}
-          gap={{ base: "space-12", md: "space-24" }}
-          alignItems="flex-start"
-          flexShrink={0}
-          width={{ base: "100%", md: "auto" }}
-        >
-          {photos.map((photo) => (
+        {photos.map((photo, i) => {
+          const half = i < halves(photos.length);
+          return (
             <Photo
               key={photo.src}
               photo={photo}
               compact
-              sizes="(max-width: 832px) 50vw, 250px"
-              width={{ base: "calc((100% - 12px) / 2)", md: "clamp(150px, 13vw, 250px)" }}
-              flexShrink={0}
+              sizes={`(max-width: 1023px) ${half ? 50 : 34}vw, ${Math.ceil(100 / photos.length)}vw`}
+              gridColumn={{ base: half ? "span 3" : "span 2", lg: "span 1" }}
             />
-          ))}
-        </Box>
-        <Box position="relative" width={{ base: "100%", md: "480px" }}>
+          );
+        })}
+        <Box
+          position="relative"
+          gridColumn={{ base: "1 / -1", md: "3 / -1", lg: `${Math.max(1, photos.length - 1)} / -1` }}
+          mt={{ base: "space-16", md: "space-24" }}
+        >
           <HoloText
             variant="paragraph"
             text={intro}
@@ -159,7 +160,7 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
             color="blackAlpha.800"
           />
         </Box>
-      </Box>
+      </Grid>
     </Container>
   );
 };
