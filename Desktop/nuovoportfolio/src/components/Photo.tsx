@@ -44,8 +44,9 @@ export const Photo = ({ photo, sizes, compact, ...rest }: PhotoProps) => {
       <Text
         as="figcaption"
         variant="label"
-        fontSize={compact ? { base: "9px", md: "xs" } : "xs"}
-        letterSpacing={compact ? { base: "0.08em", md: "0.2em" } : "0.2em"}
+        fontSize={compact ? { base: "9px", md: "xs", lg: "10px", xl: "11px" } : "xs"}
+        // lg: smaller and tighter, so a caption fits on one line under the small photos
+        letterSpacing={compact ? { base: "0.08em", md: "0.2em", lg: "0.1em" } : "0.2em"}
         mt={compact ? { base: "space-8", md: "space-12" } : "space-12"}
         opacity={isInView ? 1 : 0}
         transform={`translateY(${isInView ? 0 : 8}px)`}
