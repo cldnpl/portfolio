@@ -65,6 +65,9 @@ export const Footer = ({ data }: { data: typeof footerData }) => {
             textTransform="uppercase"
             fontSize={`clamp(${rem(72)}, 18vw, ${rem(280)})`}
             lineHeight="compact"
+            // the rounded letters (G, O, U, C) dip below the 0.9 line box: the
+            // padding keeps their bottoms inside the box that hides the slide-in
+            pb="0.08em"
             transform={`translateY(${inView ? "0%" : "100%"})`}
             transition={`transform 0.9s ${EASE} 0.1s`}
           >

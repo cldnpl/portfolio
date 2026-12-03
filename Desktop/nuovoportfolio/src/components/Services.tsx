@@ -118,16 +118,16 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
       <Box id="about" data-anchor="clear-header" mt={{ base: "space-64", md: "space-120" }}>
         <TimelinePanel ref={panelRef} services={services} showTiles={reduceMotion} />
       </Box>
-      {/* the hackathons it mentions, beside the text as before: the photos on
-          the left, filling the width the paragraph leaves, the paragraph on
-          the right. A 6-column grid: the wins first, large, two to a row, then
-          the others three to a row (2 + 3 today). Capped on very wide screens,
-          where the photos would grow too big. Below lg the text drops under
-          the photos (on the right from md). */}
+      {/* the hackathons it mentions, beside the text as before: the photos
+          from the left edge, the paragraph on the right, the space between
+          them. The photos stay small (44vw, at most 760px): a 6-column grid,
+          the wins first, two to a row, then the others three to a row (2 + 3
+          today). Below lg the text drops under the photos (on the right from
+          md). */}
       <Box
         display="flex"
         flexDir={{ base: "column", lg: "row" }}
-        justifyContent={{ lg: "flex-end" }}
+        justifyContent={{ lg: "space-between" }}
         alignItems={{ lg: "center" }}
         gap={{ base: "space-40", md: "space-48", xl: "space-64" }}
         mt={{ base: "space-40", md: "space-64" }}
@@ -137,16 +137,16 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
           columnGap={{ base: "space-12", md: "space-24" }}
           rowGap={{ base: "space-24", md: "space-32" }}
           alignItems="start"
-          flex={{ lg: "1 1 0" }}
-          minW={0}
-          maxW={{ "2xl": "1000px" }}
+          flexShrink={0}
+          width={{ base: "100%", lg: "44vw" }}
+          maxW={{ lg: "760px" }}
         >
           {[...photos.filter((p) => p.featured), ...photos.filter((p) => !p.featured)].map((photo) => (
             <Photo
               key={photo.src}
               photo={photo}
               compact
-              sizes={photo.featured ? "(max-width: 1023px) 50vw, 500px" : "(max-width: 1023px) 34vw, 330px"}
+              sizes={photo.featured ? "(max-width: 1023px) 50vw, 380px" : "(max-width: 1023px) 34vw, 250px"}
               gridColumn={photo.featured ? "span 3" : "span 2"}
             />
           ))}
