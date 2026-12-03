@@ -119,15 +119,14 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
         <TimelinePanel ref={panelRef} services={services} showTiles={reduceMotion} />
       </Box>
       {/* the hackathons it mentions, beside the text as before: photos and
-          paragraph side by side, close together, pushed to the right edge.
-          The photos stay small (36vw, 42vw on lg so the captions fit, at most
+          paragraph side by side, close together, from the left edge. The
+          photos stay small (36vw, 42vw on lg so the captions fit, at most
           600px): a 6-column grid, the wins first, two to a row, then the
           others three to a row (2 + 3 today). Below lg the text drops under
-          the photos (on the right from md). */}
+          the photos. */}
       <Box
         display="flex"
         flexDir={{ base: "column", lg: "row" }}
-        justifyContent={{ lg: "flex-end" }}
         alignItems={{ lg: "center" }}
         gap={{ base: "space-40", md: "space-48" }}
         mt={{ base: "space-40", md: "space-64" }}
@@ -154,7 +153,6 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
         <Box
           position="relative"
           flexShrink={0}
-          alignSelf={{ md: "flex-end", lg: "auto" }}
           width={{ base: "100%", md: "480px", lg: "400px", xl: "480px" }}
         >
           <HoloText
