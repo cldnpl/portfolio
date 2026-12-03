@@ -22,9 +22,6 @@ const layoutBox = (el: HTMLElement) => {
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 };
 
-/** How many photos, at the start, take half a row: the rest go three to a row. */
-const halves = (count: number) => [0, 4, 2][count % 3];
-
 const ServicesList = ({ intro, photos, services }: { intro: string; photos: PhotoData[]; services: Service[] }) => {
   const ref = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -122,11 +119,11 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
         <TimelinePanel ref={panelRef} services={services} showTiles={reduceMotion} />
       </Box>
       {/* the hackathons it mentions, beside the text as before: the photos on
-          the left, the paragraph on the right, the pair pushed to the right
-          edge. Five in one row would be too small next to the text, so they
-          sit in a 6-column grid that never leaves a photo alone: rows of
-          halves first, then thirds (5 = 2 + 3, 4 = 2 + 2, 6 = 3 + 3). Below lg
-          the text drops under the photos (on the right from md). */}
+          the left, filling the width the paragraph leaves, the paragraph on
+          the right. A 6-column grid: the wins first, large, two to a row, then
+          the others three to a row (2 + 3 today). Capped on very wide screens,
+          where the photos would grow too big. Below lg the text drops under
+          the photos (on the right from md). */}
       <Box
         display="flex"
         flexDir={{ base: "column", lg: "row" }}
@@ -142,20 +139,17 @@ const ServicesList = ({ intro, photos, services }: { intro: string; photos: Phot
           alignItems="start"
           flex={{ lg: "1 1 0" }}
           minW={0}
-          maxW={{ lg: "640px" }}
+          maxW={{ "2xl": "1000px" }}
         >
-          {photos.map((photo, i) => {
-            const half = i < halves(photos.length);
-            return (
-              <Photo
-                key={photo.src}
-                photo={photo}
-                compact
-                sizes={half ? "(max-width: 1023px) 50vw, 320px" : "(max-width: 1023px) 34vw, 214px"}
-                gridColumn={half ? "span 3" : "span 2"}
-              />
-            );
-          })}
+          {[...photos.filter((p) => p.featured), ...photos.filter((p) => !p.featured)].map((photo) => (
+            <Photo
+              key={photo.src}
+              photo={photo}
+              compact
+              sizes={photo.featured ? "(max-width: 1023px) 50vw, 500px" : "(max-width: 1023px) 34vw, 330px"}
+              gridColumn={photo.featured ? "span 3" : "span 2"}
+            />
+          ))}
         </Grid>
         <Box
           position="relative"

@@ -103,7 +103,7 @@ export type Service = {
 export const servicesData: {
   content: string;
   servicesIntro: string;
-  /** The hackathons, in order, all cut to the same ratio. */
+  /** The hackathons, in order, all cut to the same ratio; the wins are featured. */
   photos: PhotoData[];
   services: Service[];
 } = {
@@ -113,6 +113,7 @@ export const servicesData: {
       alt: "Claudia holding the winner's banner of The Big Hack for Crédit Agricole, Naples 2025",
       ratio: "582/546",
       caption: "Winner, Naples, Oct 2025",
+      featured: true,
     },
     {
       src: "/images/about/trieste.webp",
@@ -131,6 +132,7 @@ export const servicesData: {
       alt: "Claudia and her team holding the winner's banner of The Big Hack 2026 in Naples, the FieldVision challenge",
       ratio: "582/546",
       caption: "Winner, Naples, Nov 2026",
+      featured: true,
     },
     {
       src: "/images/about/rome.webp",

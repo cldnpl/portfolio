@@ -6,7 +6,14 @@ import { MotionBox } from "@/components/MotionBox";
 
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-export type PhotoData = { src: string; alt: string; ratio: string; caption: string };
+export type PhotoData = {
+  src: string;
+  alt: string;
+  ratio: string;
+  caption: string;
+  /** Shown larger where photos are grouped (the hackathons: the wins). */
+  featured?: boolean;
+};
 
 type PhotoProps = BoxProps & { photo: PhotoData; sizes: string; compact?: boolean };
 
